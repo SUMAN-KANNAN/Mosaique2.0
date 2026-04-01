@@ -1,0 +1,159 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; padding: 0; margin: 0; }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    @apply bg-white text-academy-text font-sans;
+    min-height: 100vh;
+  }
+
+  ::selection { background: #4B9FE0; color: #fff; }
+
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { @apply bg-academy-section; }
+  ::-webkit-scrollbar-thumb { background: #4B9FE0; border-radius: 9999px; }
+
+  h1, h2, h3, h4 { @apply font-display; }
+}
+
+@layer components {
+  /* ── Layout ── */
+  .container-site {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  /* ── Buttons ── */
+  .btn-teal {
+    @apply inline-flex items-center gap-2 bg-academy-blue hover:bg-academy-blue-dark
+           text-white font-bold px-6 py-3 rounded-xl transition-all duration-200
+           shadow-blue hover:shadow-blue-lg hover:-translate-y-0.5
+           focus:outline-none focus:ring-2 focus:ring-academy-blue focus:ring-offset-2;
+  }
+
+  .btn-outline-teal {
+    @apply inline-flex items-center gap-2 border-2 border-academy-blue text-academy-blue
+           hover:bg-academy-blue hover:text-white font-bold px-6 py-3 rounded-xl
+           transition-all duration-200 hover:-translate-y-0.5;
+  }
+
+  .btn-white {
+    @apply inline-flex items-center gap-2 bg-white hover:bg-gray-50
+           text-academy-text font-semibold px-6 py-3 rounded-xl
+           border border-academy-border hover:border-academy-blue transition-all duration-200
+           shadow-card hover:shadow-card-lg hover:-translate-y-0.5;
+  }
+
+  .btn-green {
+    @apply inline-flex items-center gap-2 bg-academy-green hover:bg-green-600
+           text-white font-bold px-6 py-3 rounded-xl transition-all duration-200
+           shadow-green hover:-translate-y-0.5;
+  }
+
+  /* ── Cards ── */
+  .card {
+    @apply bg-white border border-academy-border rounded-2xl p-6
+           hover:border-academy-blue/30 hover:bg-academy-card-hover
+           transition-all duration-300 shadow-card hover:shadow-card-lg
+           hover:-translate-y-1;
+  }
+
+  .card-colored {
+    @apply bg-white border-t-4 border-x border-b border-x-academy-border
+           border-b-academy-border rounded-2xl p-6 transition-all duration-300
+           shadow-card hover:shadow-card-lg hover:-translate-y-1;
+  }
+
+  /* ── Tag / badge ── */
+  .tag-teal {
+    @apply inline-block text-xs font-bold tracking-widest uppercase
+           text-academy-blue border border-academy-blue/25 bg-academy-blue/8
+           px-3 py-1 rounded-full;
+  }
+
+  /* ── Input ── */
+  .input-field {
+    @apply w-full bg-white border border-academy-border rounded-xl px-4 py-3
+           text-academy-text placeholder:text-academy-muted/60
+           focus:outline-none focus:border-academy-blue focus:ring-2 focus:ring-academy-blue/20
+           transition-all duration-200;
+  }
+
+  /* ── Section labels ── */
+  .section-tag {
+    @apply text-xs font-bold tracking-[0.25em] uppercase text-academy-blue block mb-3;
+  }
+
+  .section-heading {
+    @apply text-3xl sm:text-4xl lg:text-5xl font-bold text-academy-text leading-tight;
+  }
+
+  /* ── Stat card ── */
+  .stat-card {
+    @apply bg-white border border-academy-border rounded-2xl p-6 text-center
+           shadow-card hover:shadow-card-lg transition-all duration-300 hover:-translate-y-1;
+  }
+
+  /* ── Top 4-color bar (logo colors) ── */
+  .top-colorbar {
+    @apply h-1 flex;
+    background: linear-gradient(90deg, #4B9FE0 25%, #52B86C 25% 50%, #F0A835 50% 75%, #E86848 75%);
+  }
+
+  /* ── Glass card ── */
+  .glass-card {
+    @apply bg-white/80 backdrop-blur-md border border-white/60 rounded-2xl
+           shadow-card-lg;
+  }
+
+  /* ── Gradient text ── */
+  .gradient-text-blue {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, #4B9FE0, #2D7DD2);
+  }
+
+  .gradient-text-multi {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, #4B9FE0 0%, #52B86C 35%, #F0A835 70%, #E86848 100%);
+  }
+
+  /* ── Animated shimmer (loading / decorative) ── */
+  .shimmer-bg {
+    background: linear-gradient(90deg,
+      rgba(75,159,224,0.06) 25%,
+      rgba(75,159,224,0.14) 50%,
+      rgba(75,159,224,0.06) 75%
+    );
+    background-size: 200% 100%;
+    @apply animate-shimmer;
+  }
+
+  /* ── Section alternating backgrounds ── */
+  .section-light {
+    @apply bg-white;
+  }
+  .section-tinted {
+    @apply bg-academy-section;
+  }
+
+  /* ── Hero mesh gradient (animated) ── */
+  .hero-mesh {
+    background:
+      radial-gradient(ellipse 80% 60% at 20% 30%, rgba(75,159,224,0.12) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 50% at 80% 70%, rgba(82,184,108,0.10) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 40% at 50% 10%, rgba(240,168,53,0.08) 0%, transparent 60%);
+  }
+
+  /* ── Logo color dot ── */
+  .dot-blue   { @apply w-2.5 h-2.5 rounded-full bg-academy-blue shrink-0; }
+  .dot-green  { @apply w-2.5 h-2.5 rounded-full bg-academy-green shrink-0; }
+  .dot-amber  { @apply w-2.5 h-2.5 rounded-full bg-academy-amber shrink-0; }
+  .dot-coral  { @apply w-2.5 h-2.5 rounded-full bg-academy-coral shrink-0; }
+}

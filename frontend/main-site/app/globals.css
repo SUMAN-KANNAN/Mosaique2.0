@@ -1,0 +1,181 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; padding: 0; margin: 0; }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-brand-bg text-brand-text font-sans;
+    min-height: 100vh;
+  }
+
+  ::selection { background-color: #CF5038; color: #fff; }
+
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { @apply bg-brand-border; }
+  ::-webkit-scrollbar-thumb {
+    border-radius: 9999px;
+    background: linear-gradient(180deg, #CF5038, #4A9FD4);
+  }
+
+  h1, h2, h3, h4, h5, h6 { @apply font-display; }
+}
+
+@layer components {
+  .container-site {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  /* ── Buttons ────────────────────────────────────────────── */
+  .btn-primary {
+    @apply inline-flex items-center gap-2 bg-brand-red hover:bg-brand-red-dark
+           text-white font-semibold px-6 py-3 rounded-lg
+           transition-all duration-200 hover:shadow-red-glow
+           focus:outline-none focus:ring-2 focus:ring-brand-red focus:ring-offset-2 focus:ring-offset-white;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 border border-brand-border
+           text-brand-text font-semibold px-6 py-3 rounded-lg bg-white
+           transition-all duration-200
+           focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-white;
+    --tw-ring-color: #CF5038;
+  }
+  .btn-secondary:hover {
+    border-color: #CF5038;
+    background-color: #FDF0ED;
+  }
+
+  .btn-outline-red {
+    @apply inline-flex items-center gap-2 border border-brand-red text-brand-red
+           hover:bg-brand-red hover:text-white font-semibold px-6 py-3 rounded-lg
+           transition-all duration-200;
+  }
+
+  .btn-dark {
+    @apply inline-flex items-center gap-2 bg-brand-dark hover:bg-brand-dark-surface
+           text-white font-semibold px-6 py-3 rounded-lg transition-all duration-200;
+  }
+
+  /* ── Cards ──────────────────────────────────────────────── */
+  .card {
+    @apply bg-brand-surface border border-brand-border rounded-2xl p-6
+           hover:shadow-card-hover transition-all duration-300 shadow-card;
+  }
+
+  /* Logo-color card hover variants */
+  .card-coral  { @apply card; }
+  .card-coral:hover { border-color: rgba(207, 80, 56, 0.4); }
+  .card-blue   { @apply card; }
+  .card-blue:hover  { border-color: rgba(74, 159, 212, 0.4); }
+  .card-green  { @apply card; }
+  .card-green:hover { border-color: rgba(91, 175, 108, 0.4); }
+  .card-gold   { @apply card; }
+  .card-gold:hover  { border-color: rgba(240, 165, 37, 0.4); }
+
+  /* Dark card (footer / dark sections) */
+  .card-dark {
+    @apply bg-white/5 border border-white/10 rounded-2xl p-6
+           hover:border-white/20 transition-all duration-300;
+  }
+
+  /* ── Typography ─────────────────────────────────────────── */
+  .section-heading {
+    @apply text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight text-brand-text;
+  }
+
+  .section-subheading {
+    @apply text-lg text-brand-muted mt-4 max-w-2xl;
+  }
+
+  /* Tag — default red */
+  .tag {
+    @apply inline-block text-xs font-semibold tracking-widest uppercase
+           text-brand-red border border-brand-red/30 bg-brand-red/10
+           px-3 py-1 rounded-full;
+  }
+
+  /* Tag colour variants matching logo palette */
+  .tag-coral {
+    @apply inline-block text-xs font-semibold tracking-widest uppercase px-3 py-1 rounded-full;
+    color: #CF5038; border: 1px solid rgba(207, 80, 56, 0.3); background-color: #FDF0ED;
+  }
+  .tag-blue {
+    @apply inline-block text-xs font-semibold tracking-widest uppercase px-3 py-1 rounded-full;
+    color: #4A9FD4; border: 1px solid rgba(74, 159, 212, 0.3); background-color: #EBF5FC;
+  }
+  .tag-green {
+    @apply inline-block text-xs font-semibold tracking-widest uppercase px-3 py-1 rounded-full;
+    color: #5BAF6C; border: 1px solid rgba(91, 175, 108, 0.3); background-color: #EBF6EE;
+  }
+  .tag-gold {
+    @apply inline-block text-xs font-semibold tracking-widest uppercase px-3 py-1 rounded-full;
+    color: #F0A525; border: 1px solid rgba(240, 165, 37, 0.3); background-color: #FEF6E7;
+  }
+
+  /* ── Forms ──────────────────────────────────────────────── */
+  .input-field {
+    @apply w-full bg-white border border-brand-border rounded-lg px-4 py-3
+           text-brand-text placeholder:text-brand-subtle
+           focus:outline-none transition-colors duration-200;
+  }
+  .input-field:focus {
+    border-color: #4A9FD4;
+    box-shadow: 0 0 0 1px #4A9FD4;
+  }
+
+  /* ── Text gradients ─────────────────────────────────────── */
+  .gradient-text {
+    @apply bg-gradient-to-r from-brand-text to-brand-muted bg-clip-text text-transparent;
+  }
+
+  /* Mosaic gradient — all 4 logo colors */
+  .mosaic-gradient-text {
+    background: linear-gradient(90deg, #CF5038 0%, #4A9FD4 35%, #5BAF6C 65%, #F0A525 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .red-gradient-text {
+    background: linear-gradient(90deg, #CF5038, #C8102E);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* ── Mosaic colour-accent stripe (used under section headings) ── */
+  .mosaic-stripe {
+    height: 3px;
+    border-radius: 9999px;
+    background: linear-gradient(90deg, #CF5038, #4A9FD4, #5BAF6C, #F0A525);
+  }
+
+  .section-divider { @apply border-t border-brand-border; }
+  .section-dark    { @apply bg-brand-dark text-white; }
+
+  .japan-divider {
+    @apply relative flex items-center gap-4 my-8;
+  }
+  .japan-divider::before,
+  .japan-divider::after {
+    content: '';
+    @apply flex-1 h-px bg-brand-border;
+  }
+}
+
+@layer utilities {
+  .text-balance      { text-wrap: balance; }
+  .animate-delay-100 { animation-delay: 100ms; }
+  .animate-delay-200 { animation-delay: 200ms; }
+  .animate-delay-300 { animation-delay: 300ms; }
+  .animate-delay-400 { animation-delay: 400ms; }
+  .animate-delay-500 { animation-delay: 500ms; }
+}

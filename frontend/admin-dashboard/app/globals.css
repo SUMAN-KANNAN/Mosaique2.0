@@ -1,0 +1,205 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── CSS Variables (theme tokens) ─────────────────────────
+   Using variables means NO Tailwind recompile needed.
+   All component classes reference these directly.
+──────────────────────────────────────────────────────────── */
+:root {
+  --bg:      #F0F5FB;
+  --card:    #FFFFFF;
+  --border:  #DDE8F5;
+  --text:    #1A2D42;
+  --muted:   #5A6E82;
+  --subtle:  #94A8BE;
+
+  /* Mosaique brand (from logo) */
+  --blue:    #4A9FD4;
+  --blue-dk: #3A8FC4;
+  --green:   #5AB86A;
+  --gold:    #F0A428;
+  --coral:   #D85C50;
+  --purple:  #7C5CBF;
+}
+
+@layer base {
+  * { box-sizing: border-box; padding: 0; margin: 0; }
+
+  html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', system-ui, sans-serif;
+    min-height: 100vh;
+  }
+
+  ::selection { background: var(--blue); color: #fff; }
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: #c0d4ea; border-radius: 9999px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--blue); }
+}
+
+@layer components {
+
+  /* ── Card ───────────────────────────────────── */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    padding: 1.25rem;
+    box-shadow: 0 2px 12px rgba(74,159,212,.08), 0 1px 3px rgba(26,45,66,.05);
+  }
+
+  /* ── Form labels ─────────────────────────────── */
+  .field-label {
+    @apply block text-xs font-semibold mb-1.5;
+    color: #5A6E82;
+  }
+
+  /* ── Inputs ──────────────────────────────────── */
+  .input-field {
+    @apply w-full rounded-lg px-4 py-2.5 text-sm transition-colors duration-200;
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    color: var(--text);
+    outline: none;
+  }
+  .input-field::placeholder { color: var(--subtle); }
+  .input-field:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(74,159,212,.15);
+  }
+
+  .select-field {
+    @apply w-full rounded-lg px-4 py-2.5 text-sm transition-colors duration-200;
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    color: var(--text);
+    outline: none;
+  }
+  .select-field:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(74,159,212,.15);
+  }
+
+  /* ── Buttons ──────────────────────────────────── */
+  .btn-primary {
+    @apply inline-flex items-center gap-2 font-semibold px-4 py-2.5 rounded-lg text-sm
+           transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed;
+    background: var(--blue);
+    color: #ffffff !important;
+    box-shadow: 0 1px 4px rgba(74,159,212,.3);
+  }
+  .btn-primary:hover { background: var(--blue-dk); }
+  .btn-primary:focus { outline: none; box-shadow: 0 0 0 3px rgba(74,159,212,.3); }
+
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 px-3 py-2 rounded-lg text-sm transition-all duration-200;
+    color: var(--muted);
+  }
+  .btn-ghost:hover { background: var(--border); color: var(--text); }
+
+  .btn-danger {
+    @apply inline-flex items-center gap-2 font-semibold px-4 py-2 rounded-lg text-sm
+           transition-all duration-200;
+    color: var(--coral);
+    background: rgba(216,92,80,.08);
+    border: 1px solid rgba(216,92,80,.2);
+  }
+  .btn-danger:hover { background: rgba(216,92,80,.15); }
+
+  /* ── Tables ──────────────────────────────────── */
+  .table-wrapper { @apply w-full overflow-x-auto; }
+  table { @apply w-full; }
+
+  thead tr {
+    background: #F6F9FD;
+    border-bottom: 1px solid var(--border);
+  }
+  thead th {
+    @apply text-left text-xs font-bold uppercase tracking-wider px-4 py-3;
+    color: var(--subtle);
+  }
+
+  tbody tr { border-bottom: 1px solid rgba(221,232,245,.6); transition: background .12s; }
+  tbody tr:hover { background: #EEF4FB; }
+  tbody td { @apply px-4 py-3.5 text-sm; color: var(--text); }
+
+  /* ── Badges ──────────────────────────────────── */
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold;
+  }
+  .badge-green  { background:#E8F5EC; color:#3A9452; border:1px solid #c3e8cc; }
+  .badge-yellow { background:#FEF3DC; color:#B87810; border:1px solid #fde0a0; }
+  .badge-red    { background:#FDECEA; color:#C0443A; border:1px solid #f8c8c4; }
+  .badge-blue   { background:#E4F0FA; color:#2A72AA; border:1px solid #b8d8f4; }
+  .badge-purple { background:#F0EAF9; color:#6040A8; border:1px solid #d8c8f0; }
+  .badge-teal   { background:#E4F0FA; color:#2A72AA; border:1px solid #b8d8f4; }
+  .badge-orange { background:#FEF0E4; color:#C06020; border:1px solid #fcd4b0; }
+  .badge-gray   { background:#F0F4F8; color:#6A7A8A; border:1px solid #d8e0ea; }
+
+  /* ── Sidebar nav ─────────────────────────────── */
+  .nav-item {
+    @apply flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium
+           transition-all duration-150 cursor-pointer;
+    color: var(--muted);
+  }
+  .nav-item:hover { color: var(--text); background: #EDF3FB; }
+
+  .nav-item-active {
+    @apply flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium;
+    color: var(--blue);
+    background: #E4F0FA;
+    border: 1px solid #c0daf2;
+  }
+
+  /* ── Stat card ───────────────────────────────── */
+  .stat-card { @apply card flex items-start justify-between; }
+}
+
+/* ── Post-layer overrides ────────────────────────────────────
+   These need to beat Tailwind utilities, so they live outside
+   any @layer block. They remap all text-white/* to dark navy.
+──────────────────────────────────────────────────────────── */
+.text-white    { color: var(--text) !important; }
+.text-white\/80{ color: rgba(26,45,66,.80) !important; }
+.text-white\/70{ color: rgba(26,45,66,.70) !important; }
+.text-white\/60{ color: rgba(26,45,66,.60) !important; }
+.text-white\/50{ color: rgba(26,45,66,.50) !important; }
+.text-white\/40{ color: rgba(26,45,66,.40) !important; }
+.text-white\/30{ color: rgba(26,45,66,.30) !important; }
+.text-white\/25{ color: rgba(26,45,66,.25) !important; }
+.text-white\/20{ color: rgba(26,45,66,.20) !important; }
+.text-white\/10{ color: rgba(26,45,66,.10) !important; }
+
+/* Keep white text on coloured bg (buttons, active badges) */
+.btn-primary,
+.bg-admin-teal .text-white,
+[class*="bg-admin-teal"] .text-white { color: #ffffff !important; }
+.btn-primary { color: #ffffff !important; }
+
+/* bg overrides — remap old dark Tailwind colours to light */
+.bg-admin-bg   { background: var(--bg)   !important; }
+.bg-admin-card { background: var(--card) !important; }
+
+/* Demo banner bg */
+.bg-admin-yellow\/5 { background: rgba(240,164,40,.06) !important; }
+
+/* Hover row bg for Tailwind-applied hover classes */
+.hover\:bg-white\/5:hover         { background: rgba(74,159,212,.05) !important; }
+.hover\:bg-white\/\[0\.02\]:hover { background: rgba(74,159,212,.03) !important; }
+.bg-white\/\[0\.02\]              { background: rgba(74,159,212,.03) !important; }
+.bg-white\/3                      { background: rgba(74,159,212,.04) !important; }
+.bg-white\/5                      { background: rgba(74,159,212,.05) !important; }
+.bg-white\/10                     { background: rgba(74,159,212,.07) !important; }
+
+code {
+  color: #2A72AA;
+  background: #E4F0FA;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+}

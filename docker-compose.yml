@@ -1,0 +1,25 @@
+version: '3.9'
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: mosaique_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: mosaique_db
+      POSTGRES_USER: mosaique_user
+      POSTGRES_PASSWORD: mosaique_pass
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5434:5432"
+
+  redis:
+    image: redis:7-alpine
+    container_name: mosaique_redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+
+volumes:
+  postgres_data:
